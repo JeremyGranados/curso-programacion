@@ -36,3 +36,52 @@ Compruebe: python verificar.py graficos
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+from analisis import filtrar_periodo
+
+
+def graficar_tendencia(df, archivo):
+  ejes = df.plot(x ="Año", y=["Nacimientos", "Defunciones"],
+                title="Nacimientos y Defunciones en Costa Rica", 
+                xlabel="Año", ylabel="Cantidad",
+                figsize=(10, 6))
+  plt.savefig(archivo)  
+  return ejes
+
+
+
+
+
+
+def graficar_periodo(datos, inicio, fin, archivo):
+    periodo = filtrar_periodo(datos, inicio, fin)
+    ejes = periodo.plot(x="Año", y=["Nacimientos", "Defunciones"],
+                        title=f"Nacimientos y defunciones {inicio}-{fin}")
+    ejes.set_xlabel("Año")
+    ejes.set_ylabel("Personas por año")
+    plt.tight_layout()
+    plt.savefig(archivo)
+    return ejes
+
+
+def graficar_saldo(datos, inicio, fin, archivo):
+    periodo = filtrar_periodo(datos, inicio, fin)
+    ejes = periodo.plot(x="Año", y="Saldo", kind="bar", legend=False,
+                        title=f"Saldo (nacimientos - defunciones) {inicio}-{fin}")
+    ejes.set_ylabel("Personas")
+    plt.tight_layout()
+    plt.savefig(archivo)
+    return ejes
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    from datos import preparar_datos
+
+    tabla = preparar_datos()
+    if tabla is not None:
+        carpeta = Path(__file__).parent
+        graficar_tendencia(tabla, carpeta / "grafico.png")
+        graficar_periodo(tabla, 1990, 2010, carpeta / "grafico_periodo.png")
+        graficar_saldo(tabla, 2010, 2024, carpeta / "grafico_saldo.png")
+        print("Imágenes guardadas en", carpeta)
