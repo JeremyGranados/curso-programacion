@@ -41,7 +41,7 @@ from datos import preparar_datos
 
 from analisis import filtrar_periodo, resumen, anios_saldo_menor , anio_record
 
-from graficos import graficar_tendencia
+from graficos import graficar_tendencia, graficar_periodo, graficar_saldo
 
 df = preparar_datos()
 if df is None:
@@ -89,6 +89,17 @@ else:
       elif opcion == "6":
          graficar_tendencia(df, "grafico.png")
          plt.show()
+      elif opcion == "7":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         graficar_periodo(df, inicio, fin, "grafico_periodo.png")
+         plt.show()
+      elif opcion == "8":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         graficar_saldo(df, inicio, fin, "grafico_saldo.png")
+         plt.show()
+      
       elif opcion == "0":
          break
          input("Saliendo del sistema. Presione Enter para cerrar...")
