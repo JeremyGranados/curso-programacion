@@ -74,4 +74,33 @@ if __name__ == "__main__": # Importar la función preparar_datos() de datos.py y
      print(resumen(tabla)) #Muestro el resultado de resumen
      #print(tabla.tail())
 
+def anio_mayor(df, columna):
+     maximo = df[columna].max() # Valor máximo de la columna
+     fila_max = df[df[columna] == maximo] # Filas donde la columna es igual al máximo
+     anio = int(fila_max["Año"].values[0]) # Valor del año correspondiente al máximo
+     valor = int(maximo)
+     return (anio, valor)
 
+def mi_pregunta(df):
+     """
+     ¿Cuál es el año que tiene mayor saldo positivo ?
+     Devuelve una tupla (año, saldo).
+     """
+     max_saldo = df["Saldo"].max() # Valor máximo de la columna Saldo
+     fila_max = df[df["Saldo"] == max_saldo] # Filas donde la columna Saldo es igual al máximo
+     anio = int(fila_max["Año"].values[0]) # Valor del año correspondiente al máximo
+     valor = int(max_saldo)
+     return (anio, valor)
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+     
+     tabla = preparar_datos() 
+     print(filtrar_periodo(tabla, 1950, 1955)) 
+     print(filtrar_periodo(tabla, 2000, 2010)) 
+     print(resumen(tabla)) 
+     print(anios_saldo_menor(tabla, 10000)) 
+     print(anio_record(tabla, "Nacimientos")) 
+     print(anio_record(tabla, "Defunciones")) 
+     print(anio_record(tabla, "Saldo")) 
+     print(mi_pregunta(tabla)) 

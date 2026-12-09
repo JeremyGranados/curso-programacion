@@ -95,3 +95,10 @@ else:
       else:
          print("Opción no válida. Por favor, intente de nuevo.")
       
+      opcion = input("Seleccione una opción: ").strip()
+      if opcion == "5":
+         anio, saldo = anio_record(df, "Saldo")
+         saldo = input("¿Cuál es el año que tiene mayor saldo positivo?")
+         print(f"Respuesta: El año {anio} con un saldo de {saldo:,0f}.")
+         
+      
