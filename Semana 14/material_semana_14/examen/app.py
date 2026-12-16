@@ -58,22 +58,22 @@ def main():
         print("No se pudo cargar la tabla de datos. El programa terminará.")
         return
 
-    primer_anio_cr26 = int(tabla["Año"].min())
-    ultimo_anio_cr26 = int(tabla["Año"].max())
+    primer_anio = int(tabla["Año"].min())
+    ultimo_anio = int(tabla["Año"].max())
 
     while True:
         mostrar_menu()
         opcion = input("Seleccione una opción: ").strip()
 
         if opcion == "1":
-            resumen_cr26 = resumen(tabla)
-            if not resumen:
+            datos_resumen = resumen(tabla)
+            if not datos_resumen:
                 print("No hay datos para mostrar.")
             else:
-                print("Registros:", resumen["registros"])
-                print("Plantas:", resumen["plantas"])
-                print("Total GWh:", resumen["total_gwh"])
-                print("Porcentaje geotérmica:", resumen["porcentaje_geotermica"])
+                print("Registros:", datos_resumen["registros"])
+                print("Plantas:", datos_resumen["plantas"])
+                print("Total GWh:", datos_resumen["total_gwh"])
+                print("Porcentaje geotérmica:", datos_resumen["porcentaje_geotermica"])
 
         elif opcion == "2":
             anio = pedir_anio(primer_anio, ultimo_anio)
@@ -81,10 +81,10 @@ def main():
             if resultado is None:
                 print("No se encontró una planta para ese año.")
             else:
-                nombre_cr26, energia_cr26 = resultado
-                energia_gwh_cr26 = energia_cr26 / 1e6
-                print(f"Planta: {nombre_cr26}")
-                print(f"Energía en {anio}: {energia_gwh_cr26:.1f} GWh")
+                nombre, energia_ = resultado
+                energia_gwh = energia_ / 1e6
+                print(f"Planta: {nombre}")
+                print(f"Energía en {anio}: {energia_gwh:.1f} GWh")
 
         elif opcion == "3":
             plt.close("all")
