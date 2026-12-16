@@ -52,7 +52,7 @@ def a_gwh(kwh):
 
 def pedir_anio(minimo, maximo):
      while True:
-          entrada_cr26 = input(f"Ingrese un año entre {minimo} y {maximo}: ")
+          entrada = input(f"Ingrese un año entre {minimo} y {maximo}: ")
           try:
                anio = int(entrada)
           except ValueError:
