@@ -38,11 +38,11 @@ Revise:    python comprobar.py
 import matplotlib.pyplot as plt
 
 
-def graficar_por_anio(datos_cr26, archivo):
-    resumen_anio = datos_cr26.groupby("Año")["Energia_Total"].sum().reset_index()
+def graficar_por_anio(datos, archivo):
+    resumen_anio = datos.groupby("Año")["Energia_Total"].sum().reset_index()
     resumen_anio["Energia_Total_GWh"] = resumen_anio["Energia_Total"] / 1e6
 
-    ax_cr26 = resumen_anio.plot(
+    ax_ = resumen_anio.plot(
         x="Año",
         y="Energia_Total_GWh",
         marker="o",
@@ -54,27 +54,27 @@ def graficar_por_anio(datos_cr26, archivo):
     plt.tight_layout()
     plt.savefig(archivo)
     plt.close()
-    return ax
+    return ax_
 
 
-def graficar_por_fuente(datos_cr26, archivo):
+def graficar_por_fuente(datos, archivo):
     resumen = (
-        datos_cr26.groupby("Fuente")["Energia_Total"].sum().reset_index()
+        datos.groupby("Fuente")["Energia_Total"].sum().reset_index()
     )
     resumen["Energia_Total_GWh"] = (
-        resumen_fuente["Energia_Total"] / 1e6
+      resumen["Energia_Total"] / 1e6
     )
 
-    ax_cr26 = resumen_fuente.plot(
+    ax = resumen.plot(
         kind="bar",
         x="Fuente",
         y="Energia_Total_GWh",
         title="Energía Total por Fuente (GWh)",
     )
-    ax_cr26.set_xlabel("Fuente")
-    ax_cr26.set_ylabel("Energía Total (GWh)")
+    ax.set_xlabel("Fuente")
+    ax.set_ylabel("Energía Total (GWh)")
 
     plt.tight_layout()
     plt.savefig(archivo)
     plt.close()
-    return ax_cr26
+    return ax

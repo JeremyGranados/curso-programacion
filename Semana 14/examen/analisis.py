@@ -69,8 +69,8 @@ def resumen(datos):
 
     total = datos["Energia_Total"].sum()
     fuente = datos["Fuente"].astype(str).str.strip().str.lower()
-    geo_cr26 = datos.loc[fuente == "geotérmica", "Energia_Total"].sum()
-    porcentaje= (geo_cr26 / total * 100) if total else 0.0
+    geo = datos.loc[fuente == "geotérmica", "Energia_Total"].sum()
+    porcentaje= (geo / total * 100) if total else 0.0
 
     return {
         "registros": len(datos),
