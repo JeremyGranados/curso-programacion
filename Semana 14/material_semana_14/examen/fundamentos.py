@@ -43,3 +43,47 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+# Convertir kWh a GWh con un decimal.
+def a_gwh(kwh):
+     gwh_cr26 = round(kwh / 1_000_000, 1)
+     return gwh_cr26
+
+
+def pedir_anio(minimo, maximo):
+     while True:
+          entrada_cr26 = input(f"Ingrese un año entre {minimo} y {maximo}: ")
+          try:
+               anio_cr26 = int(entrada_cr26)
+          except ValueError:
+               print("Entrada no válida: escriba un número entero.")
+               continue
+
+          if minimo <= anio_cr26 <= maximo:
+               return anio_cr26
+          print(f"Año fuera de rango. Debe estar entre {minimo} y {maximo}.")
+
+
+def periodo_dominante(registros):
+     conteo_cr26 = {"punta": 0, "valle": 0, "noche": 0}
+     for registro_cr26 in registros:
+          if registro_cr26["punta"] >= registro_cr26["valle"] and registro_cr26["punta"] >= registro_cr26["noche"]:
+               conteo_cr26["punta"] += 1
+          elif registro_cr26["valle"] >= registro_cr26["noche"]:
+               conteo_cr26["valle"] += 1
+          else:
+               conteo_cr26["noche"] += 1
+     return conteo_cr26
+
+
+if __name__ == "__main__":
+     print(a_gwh(4_562_000))
+     print(a_gwh(0))
+     print(a_gwh(20_000))
+     print(pedir_anio(2000, 2026))
+     print(periodo_dominante([
+          {"punta": 2, "valle": 5, "noche": 1},
+          {"punta": 3, "valle": 4, "noche": 2},
+          {"punta": 1, "valle": 1, "noche": 2},
+     ]))
+
