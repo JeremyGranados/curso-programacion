@@ -44,17 +44,17 @@ Revise:    python comprobar.py
 
 # Escriba TODO su código debajo de esta línea
 def filtrar_periodo(datos, inicio, fin):
-    tabla_cr26 = datos[(datos["Año"] >= inicio) & (datos["Año"] <= fin)]
-    return tabla_cr26
+    tabla = datos[(datos["Año"] >= inicio) & (datos["Año"] <= fin)]
+    return tabla
 
 
 def filtrar_miravalles_2020(datos):
-    fuente_cr26 = datos["Fuente"].astype(str).str.strip().str.lower()
-    planta_cr26 = datos["Planta"].astype(str).str.strip().str.lower()
+    fuente = datos["Fuente"].astype(str).str.strip().str.lower()
+    planta = datos["Planta"].astype(str).str.strip().str.lower()
     return datos[
         (datos["Año"] == 2020)
-        & (fuente_cr26 == "geotérmica")
-        & (planta_cr26.str.contains("miravalles iii", na=False))
+        & (fuente == "geotérmica")
+        & (planta.str.contains("miravalles iii", na=False))
     ]
 
 
@@ -67,36 +67,36 @@ def resumen(datos):
             "porcentaje_geotermica": 0.0,
         }
 
-    total_cr26 = datos["Energia_Total"].sum()
-    fuente_cr26 = datos["Fuente"].astype(str).str.strip().str.lower()
-    geo_cr26 = datos.loc[fuente_cr26 == "geotérmica", "Energia_Total"].sum()
-    porcentaje_cr26 = (geo_cr26 / total_cr26 * 100) if total_cr26 else 0.0
+    total = datos["Energia_Total"].sum()
+    fuente = datos["Fuente"].astype(str).str.strip().str.lower()
+    geo_cr26 = datos.loc[fuente == "geotérmica", "Energia_Total"].sum()
+    porcentaje= (geo_cr26 / total * 100) if total else 0.0
 
     return {
         "registros": len(datos),
         "plantas": datos["Planta"].nunique(),
-        "total_gwh": round(total_cr26 / 1_000_000, 1),
-        "porcentaje_geotermica": round(porcentaje_cr26, 1),
+        "total_gwh": round(total / 1_000_000, 1),
+        "porcentaje_geotermica": round(porcentaje, 1),
     }
 
 
 def planta_record(datos, anio):
-    tabla_cr26 = datos[datos["Año"] == anio]
-    if tabla_cr26.empty:
+    tabla = datos[datos["Año"] == anio]
+    if tabla.empty:
         return None
 
-    totales_cr26 = tabla_cr26.groupby("Planta", sort=False)["Energia_Total"].sum()
-    planta_cr26 = totales_cr26.idxmax()
-    energia_cr26 = int(totales_cr26.loc[planta_cr26])
-    return planta_cr26, energia_cr26
+    totales= tabla.groupby("Planta", sort=False)["Energia_Total"].sum()
+    planta = totales.idxmax()
+    energia = int(totales.loc[planta])
+    return planta, energia
 
 
 if __name__ == "__main__":
     from datos import preparar_datos
 
-    datos_cr26 = preparar_datos()
-    if datos_cr26 is not None:
-        print(filtrar_periodo(datos_cr26, 2020, 2024))
-        print(filtrar_miravalles_2020(datos_cr26))
-        print(resumen(datos_cr26))
-        print(planta_record(datos_cr26, 2020))
+    datos = preparar_datos()
+    if datos is not None:
+        print(filtrar_periodo(datos, 2020, 2024))
+        print(filtrar_miravalles_2020(datos))
+        print(resumen(datos))
+        print(planta_record(datos, 2020))

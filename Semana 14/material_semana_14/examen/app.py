@@ -53,47 +53,47 @@ def mostrar_menu():
 
 
 def main():
-    tabla_cr26 = preparar_datos()
-    if tabla_cr26 is None:
+    tabla = preparar_datos()
+    if tabla is None:
         print("No se pudo cargar la tabla de datos. El programa terminará.")
         return
 
-    primer_anio_cr26 = int(tabla_cr26["Año"].min())
-    ultimo_anio_cr26 = int(tabla_cr26["Año"].max())
+    primer_anio_cr26 = int(tabla["Año"].min())
+    ultimo_anio_cr26 = int(tabla["Año"].max())
 
     while True:
         mostrar_menu()
-        opcion_cr26 = input("Seleccione una opción: ").strip()
+        opcion = input("Seleccione una opción: ").strip()
 
-        if opcion_cr26 == "1":
-            resumen_cr26 = resumen(tabla_cr26)
-            if not resumen_cr26:
+        if opcion == "1":
+            resumen_cr26 = resumen(tabla)
+            if not resumen:
                 print("No hay datos para mostrar.")
             else:
-                print("Registros:", resumen_cr26["registros"])
-                print("Plantas:", resumen_cr26["plantas"])
-                print("Total GWh:", resumen_cr26["total_gwh"])
-                print("Porcentaje geotérmica:", resumen_cr26["porcentaje_geotermica"])
+                print("Registros:", resumen["registros"])
+                print("Plantas:", resumen["plantas"])
+                print("Total GWh:", resumen["total_gwh"])
+                print("Porcentaje geotérmica:", resumen["porcentaje_geotermica"])
 
-        elif opcion_cr26 == "2":
-            anio_cr26 = pedir_anio(primer_anio_cr26, ultimo_anio_cr26)
-            resultado_cr26 = planta_record(tabla_cr26, anio_cr26)
-            if resultado_cr26 is None:
+        elif opcion == "2":
+            anio = pedir_anio(primer_anio, ultimo_anio)
+            resultado = planta_record(tabla, anio)
+            if resultado is None:
                 print("No se encontró una planta para ese año.")
             else:
-                nombre_cr26, energia_cr26 = resultado_cr26
+                nombre_cr26, energia_cr26 = resultado
                 energia_gwh_cr26 = energia_cr26 / 1e6
                 print(f"Planta: {nombre_cr26}")
-                print(f"Energía en {anio_cr26}: {energia_gwh_cr26:.1f} GWh")
+                print(f"Energía en {anio}: {energia_gwh_cr26:.1f} GWh")
 
-        elif opcion_cr26 == "3":
+        elif opcion == "3":
             plt.close("all")
-            graficar_por_anio(tabla_cr26, "grafico_anios.png")
-            graficar_por_fuente(tabla_cr26, "grafico_fuentes.png")
+            graficar_por_anio(tabla, "grafico_anios.png")
+            graficar_por_fuente(tabla, "grafico_fuentes.png")
             plt.close("all")
             print("Gráficos guardados: grafico_anios.png y grafico_fuentes.png")
 
-        elif opcion_cr26 == "0":
+        elif opcion == "0":
             print("¡Hasta luego!")
             break
 

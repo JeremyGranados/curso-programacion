@@ -46,34 +46,34 @@ Revise:    python comprobar.py
 
 # Convertir kWh a GWh con un decimal.
 def a_gwh(kwh):
-     gwh_cr26 = round(kwh / 1_000_000, 1)
-     return gwh_cr26
+     gwh = round(kwh / 1_000_000, 1)
+     return gwh
 
 
 def pedir_anio(minimo, maximo):
      while True:
           entrada_cr26 = input(f"Ingrese un año entre {minimo} y {maximo}: ")
           try:
-               anio_cr26 = int(entrada_cr26)
+               anio = int(entrada)
           except ValueError:
                print("Entrada no válida: escriba un número entero.")
                continue
 
-          if minimo <= anio_cr26 <= maximo:
-               return anio_cr26
+          if minimo <= anio <= maximo:
+               return anio
           print(f"Año fuera de rango. Debe estar entre {minimo} y {maximo}.")
 
 
 def periodo_dominante(registros):
-     conteo_cr26 = {"punta": 0, "valle": 0, "noche": 0}
-     for registro_cr26 in registros:
-          if registro_cr26["punta"] >= registro_cr26["valle"] and registro_cr26["punta"] >= registro_cr26["noche"]:
-               conteo_cr26["punta"] += 1
-          elif registro_cr26["valle"] >= registro_cr26["noche"]:
-               conteo_cr26["valle"] += 1
+     conteo = {"punta": 0, "valle": 0, "noche": 0}
+     for registro in registros:
+          if registro["punta"] >= registro["valle"] and registro["punta"] >= registro["noche"]:
+               conteo["punta"] += 1
+          elif registro["valle"] >= registro["noche"]:
+               conteo["valle"] += 1
           else:
-               conteo_cr26["noche"] += 1
-     return conteo_cr26
+               conteo["noche"] += 1
+     return conteo
 
 
 if __name__ == "__main__":

@@ -39,33 +39,33 @@ import matplotlib.pyplot as plt
 
 
 def graficar_por_anio(datos_cr26, archivo):
-    resumen_anio_cr26 = datos_cr26.groupby("Año")["Energia_Total"].sum().reset_index()
-    resumen_anio_cr26["Energia_Total_GWh"] = resumen_anio_cr26["Energia_Total"] / 1e6
+    resumen_anio = datos_cr26.groupby("Año")["Energia_Total"].sum().reset_index()
+    resumen_anio["Energia_Total_GWh"] = resumen_anio["Energia_Total"] / 1e6
 
-    ax_cr26 = resumen_anio_cr26.plot(
+    ax_cr26 = resumen_anio.plot(
         x="Año",
         y="Energia_Total_GWh",
         marker="o",
         title="Energía Total por Año (GWh)",
     )
-    ax_cr26.set_xlabel("Año")
-    ax_cr26.set_ylabel("Energía Total (GWh)")
+    ax_.set_xlabel("Año")
+    ax_.set_ylabel("Energía Total (GWh)")
 
     plt.tight_layout()
     plt.savefig(archivo)
     plt.close()
-    return ax_cr26
+    return ax
 
 
 def graficar_por_fuente(datos_cr26, archivo):
-    resumen_fuente_cr26 = (
+    resumen = (
         datos_cr26.groupby("Fuente")["Energia_Total"].sum().reset_index()
     )
-    resumen_fuente_cr26["Energia_Total_GWh"] = (
-        resumen_fuente_cr26["Energia_Total"] / 1e6
+    resumen["Energia_Total_GWh"] = (
+        resumen_fuente["Energia_Total"] / 1e6
     )
 
-    ax_cr26 = resumen_fuente_cr26.plot(
+    ax_cr26 = resumen_fuente.plot(
         kind="bar",
         x="Fuente",
         y="Energia_Total_GWh",
