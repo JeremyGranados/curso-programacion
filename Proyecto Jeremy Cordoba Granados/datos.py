@@ -33,14 +33,15 @@ def limpiar_numeros(dato):
         return 0
 
 
+def sumar_fila(fila):
+    return fila.map(limpiar_numeros).sum()
+
 def agregar_total(datos):
     datos = datos.copy()
     columnas_meses = datos.columns[5:12]
-    datos["Total"] = datos[columnas_meses].apply(
-        lambda fila: fila.map(limpiar_numeros).sum(), axis=1
-    )
-
+    datos["Total"] = datos[columnas_meses].apply(sumar_fila, axis=1)
     return datos
+
 
 def preparar_datos():
     datos = cargar_datos(RUTA)
