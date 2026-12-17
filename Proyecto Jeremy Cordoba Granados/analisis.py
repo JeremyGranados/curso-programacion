@@ -65,7 +65,9 @@ def porcentaje_mensual(datos_petroleo, mes):
     if col is None:
         return 0
     monto_mes = float(str(datos_petroleo.iloc[0, col]).replace(".", "").replace(",", "."))
-    return (monto_mes / total) * 100
+    porcentaje = (monto_mes / total) * 100
+    return f"{porcentaje:.2f}%"
+
 
 
 def promedio_mensual(datos_petroleo):
