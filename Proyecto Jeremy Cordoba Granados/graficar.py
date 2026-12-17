@@ -5,18 +5,24 @@
 import matplotlib.pyplot as plt
 from analisis import columnas_meses, filtrar_derivados_petroleo
 
-def graficar_barras_petroleo(datos_petroleo, archivo):
+def graficar_barras_petroleo(datos_petroleo, archivo=None):
     if datos_petroleo is None or datos_petroleo.empty:
         return None 
     meses = list(columnas_meses.keys())
     montos = [float(str(datos_petroleo.iloc[0, col]).replace(".", "").replace(",", ".")) for col in columnas_meses.values()]
+    
+    monto_millones = []
+    for monto in montos:
+        monto_millones.append(monto /1000000)
+    
     fig, ejes = plt.subplots(figsize=(10,6))
-    ejes.bar(meses, montos)
+    ejes.bar(meses, monto_millones)
     ejes.set_title("Ventas de productos derivados de petróleo (Ene-Ago 2026)")
     ejes.set_xlabel("Mes")
-    ejes.set_ylabel ("Monto")
+    ejes.set_ylabel ("Monto en millones")
     plt.tight_layout()
-    plt.savefig(archivo)
+    if archivo is not None:
+        plt.savefig(archivo)
     plt.close(fig)
     return ejes 
 

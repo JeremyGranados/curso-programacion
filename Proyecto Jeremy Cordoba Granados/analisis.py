@@ -38,34 +38,30 @@ def comparar_meses(datos_petroleo, mes_base, mes_a_comparar):
 
     columna_base = columnas_meses.get(mes_base.lower())
     columna_comparar = columnas_meses.get(mes_a_comparar.lower())
-    if columna_base is None or columna_comparar is None:
-        return None
-
-    return datos_petroleo.iloc[:, [columna_base, columna_comparar]]
-
-
-columna_enero_agosto = range(5,12)
+    resultado = datos_petroleo.iloc[:, [columna_base, columna_comparar]].copy()
+    resultado.columns = [mes_base.lower(), mes_a_comparar.lower()]
+    return resultado
 
 def calcular_ingresos_totales(datos_petroleo):
     if datos_petroleo is None or datos_petroleo.empty:
         return 0
     total = 0
-    for col in columna_enero_agosto:
+    for col in columnas_meses.values():
         total += float(str(datos_petroleo.iloc[0, col]).replace (".", "").replace(",", "."))
     return total
 
 
-def porcentaje_mensual(datos_petroleo, mes):
+def porcentaje_mensual(datos_petroleo):
     if datos_petroleo is None or datos_petroleo.empty:
         return 0
     total = calcular_ingresos_totales(datos_petroleo)
     if total == 0:
         return 0
-    col = columnas_meses.get(mes.lower())
-    if col is None:
+    presupuesto = float(str(datos_petroleo.iloc[0, 2]).replace(".", "").replace(",", "."))
+    if presupuesto == 0:
         return 0
-    monto_mes = float(str(datos_petroleo.iloc[0, col]).replace(".", "").replace(",", "."))
-    porcentaje = (monto_mes / total) * 100
+    esperado = (presupuesto / 12) * 8
+    porcentaje = ((total - esperado) / esperado) * 100
     return f"{porcentaje:.2f}%"
 
 
@@ -74,7 +70,7 @@ def promedio_mensual(datos_petroleo):
     if datos_petroleo is None or datos_petroleo.empty:
         return 0
     total = calcular_ingresos_totales(datos_petroleo)
-    cantidad_meses = len(columna_enero_agosto)
+    cantidad_meses = 8
     if cantidad_meses == 0: return 0
     return total / cantidad_meses
 
@@ -95,6 +91,6 @@ if __name__ == "__main__":
     print(petroleo)
     print(comparar_meses(petroleo, "enero", "agosto"))
     print(calcular_ingresos_totales(petroleo))
-    print(porcentaje_mensual(petroleo,"enero"))
+    print(porcentaje_mensual(petroleo))
     print(promedio_mensual(petroleo))
     print(resumen_petroleo(petroleo))
