@@ -8,6 +8,14 @@
 "4) Promedio mensual enero- agosto 2026"
 "5) Gráfico de barras"
 
+
+    """
+    Menú interactivo con el usuario , donde se realiza la carga de los datos
+    y presenta las opciones al usuario para la consulta de datos, los calculos
+    estadisticos y la exportación del gráfico desde los modulos de 
+    datos.py, analisis.py y graficar.py y para ello se incluye la 
+    importación matplotlib.pyplot para el gráfico del proyecto. 
+    """
 import matplotlib.pyplot as plt
 
 from datos import preparar_datos

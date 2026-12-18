@@ -6,6 +6,11 @@ import matplotlib.pyplot as plt
 from analisis import columnas_meses, filtrar_derivados_petroleo
 
 def graficar_barras_petroleo(datos_petroleo, archivo=None):
+    """
+    En esta función convierte los montos mensuales a millones
+    y realiza la creación del grafico de barras y lo guarda
+    si se indica a una ruta
+    """
     if datos_petroleo is None or datos_petroleo.empty:
         return None 
     meses = list(columnas_meses.keys())
