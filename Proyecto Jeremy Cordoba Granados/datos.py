@@ -15,7 +15,6 @@ def cargar_datos(ruta):
         df = df.fillna("")
         df = df[df[1] != ""]
         
-        
         return df
     except FileNotFoundError:
         print(f"Error: No se encontró el archivo {ruta}")

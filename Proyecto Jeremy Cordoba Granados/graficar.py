@@ -11,6 +11,7 @@ def graficar_barras_petroleo(datos_petroleo, archivo=None):
     meses = list(columnas_meses.keys())
     montos = [float(str(datos_petroleo.iloc[0, col]).replace(".", "").replace(",", ".")) for col in columnas_meses.values()]
     
+    
     monto_millones = []
     for monto in montos:
         monto_millones.append(monto /1000000)
@@ -25,6 +26,7 @@ def graficar_barras_petroleo(datos_petroleo, archivo=None):
         plt.savefig(archivo)
     plt.close(fig)
     return ejes 
+    
 
 if __name__ == "__main__":
     from pathlib import Path
