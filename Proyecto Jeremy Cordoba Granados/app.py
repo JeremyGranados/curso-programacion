@@ -32,7 +32,7 @@ df = preparar_datos()
 if df is None:
     input("Cerrar sistema no se cargo datos. Presiona Enter para salir")
 else:
-    print("Bienvenido al análisis de las Ventas derivdas del Petroleo RECOPE Ene - Agos 2026. ")
+    print("Bienvenido al análisis de las Ventas derivadas del Petroleo RECOPE Ene - Agos 2026. ")
     
     while True:
         print("1. Resumen")
